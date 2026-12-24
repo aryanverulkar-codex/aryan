@@ -7,6 +7,7 @@ import { breethr, built, curiosity, experience, jd, mission, order, person, tast
 const tel = `tel:${person.phone.replaceAll(" ", "")}`;
 const Out = ({ href, children, ...rest }) => <a href={href} target="_blank" rel="noreferrer" {...rest}>{children}</a>;
 const Tick = () => <svg className="tick" viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M3 11 L8 16 L17 4" /></svg>;
+const Points = ({ items }) => <ul className="points">{items.map((t) => <li key={t}>{t}</li>)}</ul>;
 
 // The line from the order that this part of the page answers.
 const Ask = ({ n }) => <p className="ask-line"><Tick />{n + 1} {order.asks[n].ask}</p>;
@@ -34,7 +35,7 @@ export default function Page() {
           <p>{person.intro}</p>
           <div className="bring">
             <h2>{person.bring.title}</h2>
-            <p>{person.bring.text}</p>
+            <p>{person.bring.text.split("**").map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : t))}</p>
           </div>
           <p className="contact">
             <a href={`mailto:${person.email}`}>Email</a>
@@ -94,8 +95,8 @@ export default function Page() {
                 <p className="when"><b>{j.year}</b>{j.months}</p>
                 <article>
                   <header>
-                    <h3>{j.where}</h3>
-                    <p>{j.what}</p>
+                    <h3><Out href={j.href}>{j.where}</Out></h3>
+                    <p className="what"><span>{j.what}</span></p>
                     <p className="role">{j.role}</p>
                   </header>
                   <div>
@@ -112,7 +113,7 @@ export default function Page() {
           <h3>{jd.headline}</h3>
           <ul>
             {jd.rows.map(([want, did]) => (
-              <li key={want}><div className="slip"><p className="head"><Tick />{want}</p><p>{did}</p></div></li>
+              <li key={want}><div className="slip"><p className="head"><Tick />{want}</p><Points items={did} /></div></li>
             ))}
           </ul>
         </section>
@@ -124,7 +125,7 @@ export default function Page() {
               <article key={t.name}>
                 <img src={t.image.src} alt={t.image.alt} />
                 <h4>{t.name}</h4>
-                <p>{t.brief}</p>
+                <Points items={t.points} />
               </article>
             ))}
           </div>
@@ -190,7 +191,7 @@ export default function Page() {
           </div>
           <div className="slip bill">
             <p className="head">The bill for {order.table}</p>
-            <dl>{why.bill.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <dl>{why.bill.map(([k, ...v]) => <div key={k}><dt>{k}</dt>{v.map((t) => <dd key={t}>{t}</dd>)}</div>)}</dl>
             <p className="total"><span>{why.total[0]}</span><span>{why.total[1]}</span></p>
             <a className="button" href={`mailto:${person.email}`}>Email Aryan</a>
             <p className="contact"><Out href={person.linkedin}>LinkedIn</Out><a href={tel}>{person.phone}</a></p>

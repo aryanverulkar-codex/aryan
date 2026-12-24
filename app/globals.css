@@ -47,6 +47,9 @@ fieldset { border: 0; min-width: 0; }
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; }
 .slip .head { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 2px dashed currentColor; }
 
+.points { list-style: square; padding-left: 1.15em; }
+.points li + li { margin-top: 0.55em; }
+
 /* The rail that carries the order down the page */
 .rail { position: fixed; z-index: 10; inset: 0 0 auto; pointer-events: none; }
 .rail ul { display: flex; justify-content: flex-end; gap: 6px; padding: 0 var(--gutter); }
@@ -73,6 +76,7 @@ fieldset { border: 0; min-width: 0; }
 .bring { margin-top: 1.5em; padding-top: 1.2em; max-width: 40em; border-top: 2px dashed rgb(255 255 255 / 0.4); }
 .bring h2 { font-size: clamp(25px, 2vw, 33px); }
 .bring p { margin-top: 0.6em; line-height: 1.45; }
+.bring strong { font-weight: 700; color: var(--yellow); }
 .contact { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .hello .contact { margin-top: 1em; }
 .printer { position: relative; max-width: 460px; width: 100%; justify-self: end; }
@@ -128,6 +132,10 @@ dt { font-weight: 700; }
 .work article { display: grid; grid-template-columns: 1fr 2.1fr; gap: 16px clamp(24px, 3vw, 52px); padding: clamp(22px, 2.2vw, 36px); background: var(--white); }
 .work h3 { font-size: clamp(30px, 2.9vw, 46px); }
 .work header p { margin-top: 8px; line-height: 1.3; }
+.work h3 a { text-decoration-thickness: 3px; text-underline-offset: 0.1em; }
+.work h3 a:hover { color: var(--red); }
+.work .what { margin-top: 12px; font-weight: 700; line-height: 1.5; }
+.work .what span { padding: 0.12em 0.35em; margin-left: -0.35em; background: var(--yellow); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .work .role { font-weight: 700; }
 .work .sub { font-weight: 600; line-height: 1.35; }
 .work article ul { list-style: square; padding-left: 1.1em; margin-top: 12px; font-size: 0.94em; line-height: 1.4; }
@@ -135,15 +143,15 @@ dt { font-weight: 700; }
 
 /* Tickets on the kitchen rail, one per line of the job description */
 .line-up { padding: clamp(70px, 8vw, 130px) var(--gutter) clamp(80px, 9vw, 150px); color: #fff; background: radial-gradient(80% 60% at 20% 0%, #3546c4 0%, transparent 70%), var(--carbon); }
-.line-up ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px clamp(16px, 2vw, 34px); margin-top: 48px; }
-.line-up li { position: relative; padding-top: 10px; }
-.line-up li::before { content: ""; position: absolute; z-index: 1; top: 0; height: 18px; left: calc(clamp(16px, 2vw, 34px) / -2 - 1px); right: calc(clamp(16px, 2vw, 34px) / -2 - 1px); background: linear-gradient(#e9edf8, #aeb8d6 45%, #7c88b4); }
+.line-up > ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px clamp(16px, 2vw, 34px); margin-top: 48px; }
+.line-up > ul > li { position: relative; padding-top: 10px; }
+.line-up > ul > li::before { content: ""; position: absolute; z-index: 1; top: 0; height: 18px; left: calc(clamp(16px, 2vw, 34px) / -2 - 1px); right: calc(clamp(16px, 2vw, 34px) / -2 - 1px); background: linear-gradient(#e9edf8, #aeb8d6 45%, #7c88b4); }
 .line-up .slip { min-height: 100%; padding: 28px 20px 34px; font-size: clamp(15px, 1.08vw, 17px); transform-origin: 50% 0; rotate: var(--r); transition: rotate 0.4s cubic-bezier(0.3, 1.8, 0.5, 1); }
-.line-up li:hover .slip { rotate: 0deg; }
-.line-up li:nth-child(1) { --r: -0.9deg; } .line-up li:nth-child(2) { --r: 0.6deg; } .line-up li:nth-child(3) { --r: -0.4deg; }
-.line-up li:nth-child(4) { --r: 0.8deg; } .line-up li:nth-child(5) { --r: -0.7deg; } .line-up li:nth-child(6) { --r: 1deg; }
-.line-up li:nth-child(3n + 2) .slip { background: var(--yellow); }
-.line-up li:nth-child(3n) .slip { background: var(--pink); }
+.line-up > ul > li:hover .slip { rotate: 0deg; }
+.line-up > ul > li:nth-child(1) { --r: -0.9deg; } .line-up > ul > li:nth-child(2) { --r: 0.6deg; } .line-up > ul > li:nth-child(3) { --r: -0.4deg; }
+.line-up > ul > li:nth-child(4) { --r: 0.8deg; } .line-up > ul > li:nth-child(5) { --r: -0.7deg; } .line-up > ul > li:nth-child(6) { --r: 1deg; }
+.line-up > ul > li:nth-child(3n + 2) .slip { background: var(--yellow); }
+.line-up > ul > li:nth-child(3n) .slip { background: var(--pink); }
 .line-up .head { display: grid; grid-template-columns: 20px 1fr; gap: 9px; font-weight: 700; }
 .line-up .tick { margin-top: 2px; }
 
@@ -272,6 +280,7 @@ aside .ask { margin-top: 14px; font-weight: 600; }
 .cheque .ask-line .tick { stroke: var(--yellow); }
 .bill { padding: 30px 28px 44px; }
 .bill dl > div + div { margin-top: 16px; }
+.bill dd + dd { margin-top: 0.6em; }
 .bill dd { font-family: var(--font-anek); font-size: 18px; line-height: 1.38; }
 .total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 20px 0; padding: 14px 0; border-block: 2px dashed currentColor; font-weight: 700; font-size: 1.12em; }
 .bill .button { font-family: var(--font-anek); font-size: 20px; }
@@ -285,7 +294,7 @@ aside .ask { margin-top: 14px; font-weight: 600; }
   .taste-top { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .hero, .mission, .curious, .taste-top, .pick, .page-of, .gap, .bh-show, .rows section, .fit-show, .founder dl, .cheque, .things, .choices, .line-up ul { grid-template-columns: 1fr; }
+  .hero, .mission, .curious, .taste-top, .pick, .page-of, .gap, .bh-show, .rows section, .fit-show, .founder dl, .cheque, .things, .choices, .line-up > ul { grid-template-columns: 1fr; }
   .hero { min-height: 0; padding-bottom: 56px; }
   .hello { padding: 34px 0 0; }
   .founder { background: #0a0a0a; }
@@ -307,8 +316,8 @@ aside .ask { margin-top: 14px; font-weight: 600; }
   .work > li:last-child::before { height: 24px; }
   .when { padding: 0 0 14px; }
   .deck img { border-radius: 10px; }
-  .line-up ul { gap: 40px; }
-  .line-up li::before { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); }
+  .line-up > ul { gap: 40px; }
+  .line-up > ul > li::before { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); }
   .choices li { display: block; }
   .choices li > * + * { margin-top: 10px; }
   .thinkers label { flex: 1 1 50%; }
