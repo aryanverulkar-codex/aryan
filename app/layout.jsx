@@ -1,19 +1,24 @@
-import { IBM_Plex_Sans, Zilla_Slab } from "next/font/google";
+import { Anek_Latin, Inter, Inter_Tight, Sometype_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const plex = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-plex", display: "swap" });
-const zilla = Zilla_Slab({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-zilla", display: "swap" });
+// Anek is drawn by Ek Type in Mumbai. The width axis gives one family both the headlines and the text.
+const anek = Anek_Latin({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-anek", display: "swap" });
+const ticket = Sometype_Mono({ subsets: ["latin"], variable: "--font-ticket", display: "swap" });
+// Tastemaker's own typeface, for its section only.
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
+// The nearest open fonts to the two on Breethr's site, for the Breethr section and page only.
+const breethr = Inter_Tight({ subsets: ["latin", "latin-ext"], variable: "--font-breethr", display: "swap" });
+const label = Space_Grotesk({ subsets: ["latin"], variable: "--font-label", display: "swap" });
 
 const title = "Aryan Verulkar";
-const description =
-  "Aryan Verulkar studies PPE at Ashoka University and works across investing, restaurants and product. Everything on one page, laid out on a basketball court.";
+const description = "Who Aryan Verulkar is, what he has worked on, and how he fits this role.";
 
 export const metadata = { title, description, openGraph: { title, description, type: "website" } };
-export const viewport = { themeColor: "#2a4a20" };
+export const viewport = { themeColor: "#22309c" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${plex.variable} ${zilla.variable}`}>
+    <html lang="en" className={`${anek.variable} ${ticket.variable} ${inter.variable} ${breethr.variable} ${label.variable}`}>
       <body>{children}</body>
     </html>
   );
