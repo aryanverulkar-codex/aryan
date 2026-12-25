@@ -53,9 +53,8 @@ fieldset { border: 0; min-width: 0; }
 /* The rail that carries the order down the page */
 .rail { position: fixed; z-index: 10; inset: 0 0 auto; pointer-events: none; }
 .rail ul { display: flex; justify-content: flex-end; gap: 6px; padding: 0 var(--gutter); }
-.rail li { translate: 0 -110%; transition: translate 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
-.rail[data-out="true"] li { translate: 0 -10px; pointer-events: auto; }
-.rail[data-out="true"] li[data-state="now"] { translate: 0 0; }
+.rail li { translate: 0 -10px; pointer-events: auto; transition: translate 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.rail li[data-state="now"] { translate: 0 0; }
 .rail a { display: flex; align-items: center; gap: 7px; padding: 17px 13px 7px; font-weight: 600; font-size: 16px; line-height: 1.2; text-decoration: none; background: var(--white); box-shadow: 0 2px 0 rgb(24 35 122 / 0.35); }
 .rail .built a { background: var(--yellow); }
 .rail .proudest a { background: var(--tm-accent); color: #fff; }
@@ -296,7 +295,7 @@ aside .ask { margin-top: 14px; font-weight: 600; }
 @media (max-width: 760px) {
   .hero, .mission, .curious, .taste-top, .pick, .page-of, .gap, .bh-show, .rows section, .fit-show, .founder dl, .cheque, .things, .choices, .line-up > ul { grid-template-columns: 1fr; }
   .hero { min-height: 0; padding-bottom: 56px; }
-  .hello { padding: 34px 0 0; }
+  .hello { padding: 76px 0 0; }
   .founder { background: #0a0a0a; }
   .radar text { font-size: 20px; }
   .radar { width: calc(100% + 24px); margin-inline: -12px; }

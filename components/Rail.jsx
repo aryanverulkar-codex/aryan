@@ -25,7 +25,7 @@ export default function Rail({ asks }) {
   }, [asks]);
 
   return (
-    <nav className="rail" data-out={at >= 0} aria-label="What you asked for">
+    <nav className="rail" aria-label="What you asked for">
       <ul>
         {asks.map((a, i) => (
           <li key={a.id} className={a.id} data-state={i < at ? "done" : i === at ? "now" : "next"}>
